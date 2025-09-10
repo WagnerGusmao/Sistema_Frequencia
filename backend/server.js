@@ -8,18 +8,26 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 
+// Função para obter data/hora de Brasília (UTC-3)
+function getBrazilDateTime() {
+    const now = new Date();
+    const utcTime = now.getTime() + (now.getTimezoneOffset() * 60000);
+    const brazilTime = new Date(utcTime + (-6 * 3600000)); // UTC-3
+    return brazilTime.toISOString().slice(0, 19).replace('T', ' ');
+}
+
 // Cadastrar pessoa
 app.post('/api/pessoas', (req, res) => {
     const { nome, cpf, nascimento, sexo, endereco, contato } = req.body;
     
-    const sql = `INSERT INTO pessoas (nome, cpf, nascimento, sexo, cep, rua, numero, complemento, bairro, cidade, estado, telefone, email)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+    const sql = `INSERT INTO pessoas (nome, cpf, nascimento, sexo, cep, rua, numero, complemento, bairro, cidade, estado, telefone, email, created_at)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
     
     const params = [
         nome, cpf, nascimento, sexo,
         endereco.cep, endereco.rua, endereco.numero, endereco.complemento,
         endereco.bairro, endereco.cidade, endereco.estado,
-        contato.telefone, contato.email
+        contato.telefone, contato.email, getBrazilDateTime()
     ];
     
     db.run(sql, params, function(err) {
@@ -56,10 +64,10 @@ app.get('/api/pessoas', (req, res) => {
 app.post('/api/frequencias', (req, res) => {
     const { pessoaId, tipo, numeroSenha, data } = req.body;
     
-    const sql = `INSERT INTO frequencias (pessoa_id, tipo, numero_senha, data)
-                 VALUES (?, ?, ?, ?)`;
+    const sql = `INSERT INTO frequencias (pessoa_id, tipo, numero_senha, data, created_at)
+                 VALUES (?, ?, ?, ?, ?)`;
     
-    db.run(sql, [pessoaId, tipo, numeroSenha, data], function(err) {
+    db.run(sql, [pessoaId, tipo, numeroSenha, data, getBrazilDateTime()], function(err) {
         if (err) {
             return res.status(500).json({ error: err.message });
         }

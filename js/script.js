@@ -273,7 +273,12 @@ class SistemaFrequencia {
                     Tipo: ${tipoLabels[freq.tipo]}<br>
                     Senha: ${freq.numero_senha || 'N/A'}<br>
                     Data: ${freq.data.split('-').reverse().join('/')}<br>
-                    Registrado em: ${new Date(freq.created_at).toLocaleString('pt-BR')}
+                    Registrado em: ${(() => {
+                        const date = new Date(freq.created_at);
+                        const utc = date.getTime() + (date.getTimezoneOffset() * 60000);
+                        const brazilTime = new Date(utc + (-3 * 3600000));
+                        return brazilTime.toLocaleString('pt-BR');
+                    })()}
                 </div>
             `).join('')}
         `;
