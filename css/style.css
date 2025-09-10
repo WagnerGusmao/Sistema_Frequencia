@@ -17,11 +17,7 @@ header {
     text-align: center;
 }
 
-.header-content {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
+header figure {
     margin-bottom: 1rem;
 }
 
@@ -84,6 +80,42 @@ main {
     color: #2c3e50;
     border-bottom: 2px solid #3498db;
     padding-bottom: 0.5rem;
+}
+
+fieldset {
+    margin-bottom: 2rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 1rem;
+}
+
+legend {
+    padding: 0 0.5rem;
+    font-weight: bold;
+    color: #34495e;
+}
+
+fieldset input, fieldset select {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+fieldset input:focus, fieldset select:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+fieldset input:invalid, fieldset select:invalid {
+    border-color: #e74c3c;
+}
+
+fieldset input.error, fieldset select.error {
+    border-color: #e74c3c;
+    background-color: #fdf2f2;
 }
 
 .form-group {
@@ -169,6 +201,28 @@ button[type="submit"]:hover, #marcarFrequencia:hover, #gerarRelatorio:hover {
     background-color: #f8f9fa;
 }
 
+fieldset label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    width: auto;
+}
+
+fieldset label:hover {
+    background-color: #f8f9fa;
+}
+
+fieldset input[type="radio"] {
+    width: auto;
+    margin: 0;
+}
+
 .tipos-presenca {
     display: flex;
     gap: 1rem;
@@ -194,6 +248,21 @@ button[type="submit"]:hover, #marcarFrequencia:hover, #gerarRelatorio:hover {
 .tipos-presenca input[type="radio"] {
     width: auto;
     margin: 0;
+}
+
+aside fieldset {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: end;
+}
+
+aside fieldset input, aside fieldset select, aside fieldset button {
+    flex: 1;
+    min-width: 150px;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
 }
 
 .filtros {
