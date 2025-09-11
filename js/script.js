@@ -146,11 +146,13 @@ class SistemaFrequencia {
             this.marcarFrequencia();
         });
 
-        // Definir data atual como padrão
-        document.getElementById('dataFrequencia').value = new Date().toISOString().split('T')[0];
+        // Definir data atual como padrão (corrigindo fuso horário)
+        const hoje = new Date();
+        hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
+        document.getElementById('dataFrequencia').value = hoje.toISOString().split('T')[0];
     }
 
-    buscarPessoa(termo) {
+    async buscarPessoa(termo) {
         const resultado = document.getElementById('resultadoBusca');
         
         if (termo.length < 2) {
@@ -158,30 +160,47 @@ class SistemaFrequencia {
             return;
         }
 
-        const pessoasEncontradas = this.pessoas.filter(pessoa => {
-            const nomeMatch = pessoa.nome.toLowerCase().includes(termo.toLowerCase());
-            const cpfLimpo = pessoa.cpf.replace(/[^\d]/g, '');
-            const termoLimpo = termo.replace(/[^\d]/g, '');
-            const cpfMatch = pessoa.cpf.includes(termo) || cpfLimpo.includes(termoLimpo);
-            return nomeMatch || cpfMatch;
-        });
+        try {
+            const response = await fetch(`${this.apiUrl}/pessoas?busca=${encodeURIComponent(termo)}`);
+            const pessoasEncontradas = await response.json();
 
-        resultado.innerHTML = pessoasEncontradas.map(pessoa => 
-            `<div class="pessoa-item" onclick="sistema.selecionarPessoa(${pessoa.id})">
-                ${pessoa.nome} - ${pessoa.cpf}
-            </div>`
-        ).join('');
+            resultado.innerHTML = pessoasEncontradas.map(pessoa => 
+                `<div class="pessoa-item" onclick="sistema.selecionarPessoa(${pessoa.id})">
+                    ${pessoa.nome} - ${pessoa.cpf}
+                </div>`
+            ).join('');
+        } catch (error) {
+            console.error('Erro ao buscar pessoas:', error);
+            resultado.innerHTML = '<div class="pessoa-item">Erro ao buscar pessoas</div>';
+        }
     }
 
-    selecionarPessoa(id) {
-        this.pessoaSelecionada = this.pessoas.find(p => p.id === id);
-        document.getElementById('nomePessoa').textContent = this.pessoaSelecionada.nome;
-        document.getElementById('formFrequencia').style.display = 'block';
-        document.getElementById('resultadoBusca').innerHTML = '';
-        document.getElementById('buscaPessoa').value = this.pessoaSelecionada.nome;
-        
-        // Definir data atual
-        document.getElementById('dataFrequencia').value = new Date().toISOString().split('T')[0];
+    async selecionarPessoa(id) {
+        try {
+            // Buscar pessoa na API se não estiver no cache local
+            let pessoa = this.pessoas.find(p => p.id === id);
+            if (!pessoa) {
+                const response = await fetch(`${this.apiUrl}/pessoas?busca=${id}`);
+                const pessoas = await response.json();
+                pessoa = pessoas.find(p => p.id === id);
+            }
+            
+            if (pessoa) {
+                this.pessoaSelecionada = pessoa;
+                document.getElementById('nomePessoa').textContent = pessoa.nome;
+                document.getElementById('formFrequencia').style.display = 'block';
+                document.getElementById('resultadoBusca').innerHTML = '';
+                document.getElementById('buscaPessoa').value = pessoa.nome;
+                
+                // Definir data atual (corrigindo fuso horário)
+                const hoje = new Date();
+                hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
+                document.getElementById('dataFrequencia').value = hoje.toISOString().split('T')[0];
+            }
+        } catch (error) {
+            console.error('Erro ao selecionar pessoa:', error);
+            alert('Erro ao selecionar pessoa');
+        }
     }
 
     async marcarFrequencia() {
