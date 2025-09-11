@@ -78,7 +78,7 @@ main {
 .secao h2 {
     margin-bottom: 1.5rem;
     color: #2c3e50;
-    border-bottom: 2px solid #3498db;
+    border-bottom: 1px solid #3498db;
     padding-bottom: 0.5rem;
 }
 
@@ -93,6 +93,21 @@ legend {
     padding: 0 0.5rem;
     font-weight: bold;
     color: #34495e;
+}
+
+fieldset label:not([for]) {
+    margin-bottom: 0.5rem;
+}
+
+fieldset label[for] {
+    display: block;
+    margin-bottom: 0.25rem;
+    margin-top: 0.5rem;
+    font-weight: 500;
+    color: #34495e;
+    width: auto;
+    border: none;
+    padding: 0;
 }
 
 fieldset input, fieldset select {
