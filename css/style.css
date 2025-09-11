@@ -12,8 +12,8 @@ body {
 
 header {
     background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
-    color: white;
-    padding: 1.5rem 1rem;
+    color: #ffffff;
+    padding: 1rem 1rem;
     text-align: center;
     box-shadow: 0 4px 15px rgba(0,0,0,0.2);
 }
@@ -43,9 +43,10 @@ header figure {
 header h1 {
     margin: 0;
     font-size: 2rem;
-    font-weight: 300;
+    font-weight: 400;
     letter-spacing: 1px;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    color: #ffffff;
+    text-shadow: 0 3px 6px rgba(0,0,0,0.7);
 }
 
 nav {
@@ -91,8 +92,8 @@ main {
 }
 
 .secao h2 {
-    margin-bottom: 1.5rem;
-    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
     border-bottom: 0.5px solid #3498db;
     padding-bottom: 0.5rem;
 }
@@ -102,6 +103,7 @@ fieldset {
     border: 1px solid #ddd;
     border-radius: 4px;
     padding: 1rem;
+    margin-top: 1rem;
 }
 
 legend {
@@ -204,6 +206,7 @@ button[type="submit"]:hover, #marcarFrequencia:hover, #gerarRelatorio:hover {
 
 .busca-pessoa {
     margin-bottom: 2rem;
+    margin-top: 1rem;
 }
 
 .busca-pessoa input {
@@ -212,10 +215,11 @@ button[type="submit"]:hover, #marcarFrequencia:hover, #gerarRelatorio:hover {
     border: 1px solid #ddd;
     border-radius: 4px;
     font-size: 1rem;
+    margin-top: 1rem;
 }
 
 #resultadoBusca {
-    margin-top: 0.5rem;
+    margin-top: 1.5rem;
     max-height: 200px;
     overflow-y: auto;
 }
